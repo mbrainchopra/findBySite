@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - FindBySite</title>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<!-- COMMON MODAL -->
+<div id="customModal" class="modal">
+    <div class="modal-content">
+        <p id="modalMessage"></p>
+        <button onclick="closeModal()" class="modal-btn">OK</button>
+    </div>
+</div>
+<div class="auth-container">
+
+    <div class="auth-card">
+        <h2>Create Account</h2>
+
+        <form th:action="@{/register}" method="post" onsubmit="return validatePassword()">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="text" id="mobile" name="mobile" required>
+            </div>
+
+            <div style="margin-bottom:10px;">
+                <input type="checkbox" id="sameAsMobile" onclick="copyMobileToWhatsapp()">
+                <label for="sameAsMobile" style="font-size:13px;">
+                    WhatsApp number same as Mobile
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>WhatsApp Number</label>
+                <input type="text" id="whatsapp" name="whatsapp" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password"
+                           onkeyup="checkStrength()" required>
+                    <i class="fa-solid fa-eye toggle-password"
+                       onclick="togglePassword('password', this)"></i>
+                </div>
+                <div id="strengthMessage" class="strength-text"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye toggle-password"
+                       onclick="togglePassword('confirmPassword', this)"></i>
+                </div>
+            </div>
+            <button type="submit" class="btn-auth">Register</button>
+
+        </form>
+
+        <p class="auth-link">
+            Already have an account?
+            <a th:href="@{/login}">Login</a>
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+    function copyMobileToWhatsapp() {
+        const mobile = document.getElementById("mobile").value;
+        const whatsapp = document.getElementById("whatsapp");
+        const checkbox = document.getElementById("sameAsMobile");
+
+        if (checkbox.checked) {
+            whatsapp.value = mobile;
+            whatsapp.readOnly = true;
+        } else {
+            whatsapp.value = "";
+            whatsapp.readOnly = false;
+        }
+    }
+
+    function togglePassword(fieldId, icon) {
+        const field = document.getElementById(fieldId);
+
+        if (field.type === "password") {
+            field.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            field.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+
+    function checkStrength() {
+        const password = document.getElementById("password").value;
+        const strengthMessage = document.getElementById("strengthMessage");
+
+        let strength = 0;
+
+        if (password.length >= 8) strength++;
+        if (/[A-Z]/.test(password)) strength++;
+        if (/[0-9]/.test(password)) strength++;
+        if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+        if (password.length === 0) {
+            strengthMessage.textContent = "";
+            return;
+        }
+
+        if (strength <= 1) {
+            strengthMessage.textContent = "Weak Password";
+            strengthMessage.style.color = "red";
+        }
+        else if (strength === 2 || strength === 3) {
+            strengthMessage.textContent = "Medium Strength";
+            strengthMessage.style.color = "orange";
+        }
+        else {
+            strengthMessage.textContent = "Strong Password";
+            strengthMessage.style.color = "green";
+        }
+    }
+
+    function showModal(message) {
+        document.getElementById("modalMessage").innerText = message;
+        document.getElementById("customModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("customModal").style.display = "none";
+    }
+
+    function validatePassword() {
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+            showModal("Passwords do not match!");
+            return false;
+        }
+        return true;
+    }
+
+</script>
+
+
+</body>
+</html>

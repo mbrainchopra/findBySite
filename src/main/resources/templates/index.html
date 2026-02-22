@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FindBySite - Lost & Found</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <h2 class="logo">FindBySite</h2>
+    </div>
+
+    <div class="nav-right">
+        <a th:href="@{/login}" class="btn-outline">Login</a>
+        <a th:href="@{/register}" class="btn-primary">Register</a>
+    </div>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Report Lost Item</a></li>
+            <li><a href="#">Report Found Item</a></li>
+            <li><a href="#">Search Items</a></li>
+            <li><a href="#">My Reports</a></li>
+        </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+        <h1>Welcome to FindBySite</h1>
+        <p>Your Smart Location-Based Lost & Found System</p>
+
+        <div class="card">
+            <h3>How It Works</h3>
+            <p>
+                Report lost or found items with GPS coordinates.
+                Our intelligent system matches items within a defined radius
+                using real-time location distance calculation.
+            </p>
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>
