@@ -2,52 +2,315 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>FindBySite - Lost & Found</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindBySite - Smart Lost & Found</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f9fc;
+            color: #333;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .nav-buttons a {
+            margin-left: 12px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-outline {
+            border: 1px solid #4f46e5;
+            color: #4f46e5;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            text-align: center;
+            padding: 100px 20px 80px;
+            background: linear-gradient(135deg, #4f46e5, #6d28d9);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero a {
+            padding: 12px 24px;
+            background: white;
+            color: #4f46e5;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ================= SECTION ================= */
+        .section {
+            padding: 70px 40px;
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* ================= HORIZONTAL SCROLL ================= */
+        .scroll-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 10px;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+        .item-card {
+            position: relative;
+            flex: 0 0 260px;
+            scroll-snap-align: start;
+            background: white;
+            padding: 15px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .item-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Reward Badge */
+        .reward-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            color: white;
+            padding: 6px 10px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .lost { background: #ffe5e5; color: #d63031; }
+        .found { background: #e6fffa; color: #00b894; }
+
+        /* ================= ABOUT ================= */
+        .about-section {
+            background: linear-gradient(135deg, #eef2ff, #f8f9fc);
+            border-radius: 16px;
+            padding: 60px 40px;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        /* ================= FOOTER ================= */
+        .footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 30px; }
+            .section { padding: 40px 20px; }
+        }
+    </style>
 </head>
 <body>
 
 <!-- NAVBAR -->
-<nav class="navbar">
-    <div class="nav-left">
-        <h2 class="logo">FindBySite</h2>
-    </div>
-
-    <div class="nav-right">
+<div class="navbar">
+    <div class="logo">FindBySite</div>
+    <div class="nav-buttons">
+        <a th:href="@{/login}" class="btn-outline">My Tickets</a>
         <a th:href="@{/login}" class="btn-outline">Login</a>
         <a th:href="@{/register}" class="btn-primary">Register</a>
     </div>
-</nav>
+</div>
 
-<!-- MAIN LAYOUT -->
-<div class="container">
+<!-- HERO -->
+<div class="hero">
+    <h1>Lost Something? Found Something?</h1>
+    <p>
+        Smart platform to reconnect people with their lost belongings.
+    </p>
+    <a th:href="@{/register}">Get Started</a>
+</div>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <ul>
-            <li><a href="#">Dashboard</a></li>
-            <li><a href="#">Report Lost Item</a></li>
-            <li><a href="#">Report Found Item</a></li>
-            <li><a href="#">Search Items</a></li>
-            <li><a href="#">My Reports</a></li>
-        </ul>
-    </aside>
+<!-- LOST ITEMS -->
+<div class="section">
+    <h2>Recently Lost Items</h2>
+    <div class="scroll-container">
+        <div class="item-card"
+             th:each="item : ${lostItems}"
+             th:if="${item.status != T(org.example.findbysite.entity.ItemStatus).COLLECTED}">
 
-    <!-- CONTENT -->
-    <main class="content">
-        <h1>Welcome to FindBySite</h1>
-        <p>Your Smart Location-Based Lost & Found System</p>
+            <div class="reward-badge"
+                 th:if="${item.reward != null and item.reward > 0}">
+                ₹ <span th:text="${item.reward}"></span>
+            </div>
 
-        <div class="card">
-            <h3>How It Works</h3>
-            <p>
-                Report lost or found items with GPS coordinates.
-                Our intelligent system matches items within a defined radius
-                using real-time location distance calculation.
-            </p>
+            <img th:if="${item.imageName != null}"
+                 th:src="@{'/uploads/' + ${item.imageName}}">
+
+            <h4 th:text="${item.itemName}"></h4>
+            <p th:text="${item.description}"></p>
+            <span class="badge lost">LOST</span>
         </div>
-    </main>
+    </div>
+</div>
 
+<!-- FOUND ITEMS -->
+<div class="section">
+    <h2>Recently Found Items</h2>
+    <div class="scroll-container">
+        <div class="item-card"
+             th:each="item : ${foundItems}"
+             th:if="${item.status != T(org.example.findbysite.entity.ItemStatus).COLLECTED}">
+
+            <div class="reward-badge"
+                 th:if="${item.reward != null and item.reward > 0}">
+                ₹ <span th:text="${item.reward}"></span>
+            </div>
+
+            <img th:if="${item.imageName != null}"
+                 th:src="@{'/uploads/' + ${item.imageName}}">
+
+            <h4 th:text="${item.itemName}"></h4>
+            <p th:text="${item.description}"></p>
+            <span class="badge found">FOUND</span>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section about-section">
+    <div class="about-header">
+        <h2>About FindBySite</h2>
+        <p>Modern intelligent lost & found platform.</p>
+    </div>
+
+    <div class="about-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h4>Location Matching</h4>
+            <p>Smart radius-based filtering.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h4>Secure Platform</h4>
+            <p>Spring Boot powered authentication.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h4>Real-Time Updates</h4>
+            <p>Instant status tracking.</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <h3>Contact Me</h3>
+    <p>Your Name</p>
+    <p>Email: your@email.com</p>
 </div>
 
 </body>
