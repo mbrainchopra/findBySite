@@ -16,6 +16,9 @@ public class SecurityConfig {
                         .requestMatchers("/login", "/register", "/css/**").permitAll()
                         .anyRequest().authenticated()
                 )
+
+
+
                 .formLogin(login -> login
                         .loginPage("/login")
                         .failureUrl("/login?error")
