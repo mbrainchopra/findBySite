@@ -257,7 +257,98 @@
 
 </div>
 
-<!-- Your Existing JS remains same -->
+<script>
+
+    // ✅ Copy Mobile → WhatsApp
+    function copyMobileToWhatsapp() {
+        const mobile = document.getElementById("mobile").value;
+        const whatsapp = document.getElementById("whatsapp");
+        const checkbox = document.getElementById("sameAsMobile");
+
+        if (checkbox.checked) {
+            if (mobile.trim() === "") {
+                showModal("Please enter mobile number first");
+                checkbox.checked = false;
+                return;
+            }
+            whatsapp.value = mobile;
+            whatsapp.readOnly = true;
+        } else {
+            whatsapp.value = "";
+            whatsapp.readOnly = false;
+        }
+    }
+
+    // ✅ Toggle Password Show/Hide
+    function togglePassword(fieldId, icon) {
+        const input = document.getElementById(fieldId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+
+    // ✅ Password Strength Checker
+    function checkStrength() {
+        const password = document.getElementById("password").value;
+        const strengthText = document.getElementById("strengthMessage");
+
+        let strength = 0;
+
+        if (password.length >= 6) strength++;
+        if (password.match(/[A-Z]/)) strength++;
+        if (password.match(/[0-9]/)) strength++;
+        if (password.match(/[@$!%*?&]/)) strength++;
+
+        if (password.length === 0) {
+            strengthText.innerHTML = "";
+        } else if (strength <= 1) {
+            strengthText.innerHTML = "Weak 🔴";
+            strengthText.style.color = "red";
+        } else if (strength === 2 || strength === 3) {
+            strengthText.innerHTML = "Medium 🟡";
+            strengthText.style.color = "orange";
+        } else {
+            strengthText.innerHTML = "Strong 🟢";
+            strengthText.style.color = "green";
+        }
+    }
+
+    // ✅ Validate Password Before Submit
+    function validatePassword() {
+        const pass = document.getElementById("password").value;
+        const confirmPass = document.getElementById("confirmPassword").value;
+
+        if (pass !== confirmPass) {
+            showModal("Passwords do not match!");
+            return false;
+        }
+
+        if (pass.length < 6) {
+            showModal("Password must be at least 6 characters!");
+            return false;
+        }
+
+        return true;
+    }
+
+    // ✅ Modal Functions
+    function showModal(message) {
+        document.getElementById("modalMessage").innerText = message;
+        document.getElementById("customModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("customModal").style.display = "none";
+    }
+
+</script>
 
 </body>
 </html>

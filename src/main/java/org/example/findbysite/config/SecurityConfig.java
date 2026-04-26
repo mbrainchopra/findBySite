@@ -13,11 +13,15 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/register", "/css/**").permitAll()
+                        .requestMatchers(
+                                "/",              // ✅ allow index page
+                                "/login",
+                                "/register",
+                                "/css/**",
+                                "/uploads/**"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
-
-
 
                 .formLogin(login -> login
                         .loginPage("/login")
@@ -25,8 +29,9 @@ public class SecurityConfig {
                         .defaultSuccessUrl("/home", true)
                         .permitAll()
                 )
+
                 .logout(logout -> logout
-                        .logoutSuccessUrl("/login?logout")
+                        .logoutSuccessUrl("/")  // redirect to landing page
                         .permitAll()
                 );
 
